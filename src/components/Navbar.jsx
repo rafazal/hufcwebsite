@@ -2,9 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { containerClass, primaryButtonClass } from '../lib/styles'
 
-const GIVEPULSE_URL =
-  'https://www.givepulse.com/group/1433648-Heroes-United-FC'
-
 const navLinkClass = ({ isActive }) =>
   [
     'relative px-1 py-2 font-sans text-sm font-semibold tracking-wide no-underline transition-colors duration-200',
@@ -68,14 +65,13 @@ function Navbar() {
           </NavLink>
         </nav>
 
-        <a
-          href={GIVEPULSE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          to="/donate"
+          onClick={scrollToTop}
           className={`${primaryButtonClass} max-lg:hidden`}
         >
-          Get Involved
-        </a>
+          Donate
+        </Link>
 
         <button
           type="button"
@@ -125,14 +121,13 @@ function Navbar() {
             <NavLink to="/contact" className={navLinkClass} onClick={scrollToTop}>
               Contact
             </NavLink>
-            <a
-              href={GIVEPULSE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/donate"
+              onClick={scrollToTop}
               className={`${primaryButtonClass} mt-2 w-full`}
             >
-              Get Involved
-            </a>
+              Donate
+            </Link>
           </div>
         </nav>
       )}

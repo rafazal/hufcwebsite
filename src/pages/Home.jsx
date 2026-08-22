@@ -21,7 +21,7 @@ function Home() {
     <>
       <section
         id="hero"
-        className="relative flex min-h-[56vh] items-center overflow-hidden lg:min-h-[62vh]"
+        className="relative flex min-h-[56vh] items-center lg:min-h-[62vh]"
       >
         <HeroGallery />
 

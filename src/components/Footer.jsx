@@ -48,6 +48,15 @@ function Footer() {
             About Us
           </Link>
           <Link
+            to="/donate"
+            onClick={() =>
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+            }
+            className="text-white/80 no-underline hover:text-hufc-yellow"
+          >
+            Donate
+          </Link>
+          <Link
             to="/contact"
             onClick={() =>
               window.scrollTo({ top: 0, left: 0, behavior: "instant" })
