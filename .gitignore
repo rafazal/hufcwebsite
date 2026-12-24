@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Photos of people (athletes, volunteers, board). These are deployed to S3
+# separately and never committed. See MEDIA.md.
+public/media/*

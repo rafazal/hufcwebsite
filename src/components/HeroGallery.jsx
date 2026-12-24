@@ -2,24 +2,30 @@ import { useEffect, useState } from 'react'
 
 const slides = [
   {
-    src: '/images/hufc-scrimmage.jpg',
-    alt: 'Heroes United FC players and volunteers during a soccer scrimmage',
+    src: '/media/hero/summer-final-dribble.jpg',
+    position: 'center 30%',
+    alt: 'A Heroes United FC player dribbles past a defender at the final summer game',
   },
   {
-    src: '/images/hero-gallery-1.png',
-    alt: 'Heroes United FC participants gathered on the field at My Possibilities',
+    src: '/media/hero/first-game-attack.jpg',
+    alt: 'A Heroes United FC player attacks toward the goal at the first game of the Fall 2025 season',
   },
   {
-    src: '/images/hero-gallery-2.png',
-    alt: 'Heroes United FC players in a game on the soccer field',
+    src: '/media/hero/practice-group-drill.jpg',
+    alt: 'Heroes United FC players and volunteers run a drill together at practice',
   },
   {
-    src: '/images/hero-gallery-3.png',
-    alt: 'Heroes United FC practice around the goal',
+    src: '/media/hero/practice-dribbling.jpg',
+    position: 'center 15%',
+    alt: 'Heroes United FC players dribble side by side during a practice drill',
   },
   {
-    src: '/images/hero-gallery-4.png',
-    alt: 'Heroes United FC players in club jerseys during a session',
+    src: '/media/hero/kickoff-practice.jpg',
+    alt: 'A crowd of Heroes United FC players in motion at the season kickoff practice',
+  },
+  {
+    src: '/media/hero/golden-hour-scrimmage.jpg',
+    alt: 'Heroes United FC players scrimmage in the evening light',
   },
 ]
 
@@ -51,6 +57,7 @@ function HeroGallery() {
           key={slide.src}
           src={slide.src}
           alt={slideIndex === index ? slide.alt : ''}
+          style={{ objectPosition: slide.position ?? 'center' }}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
             slideIndex === index ? 'opacity-100' : 'opacity-0'
           }`}

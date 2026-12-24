@@ -1,0 +1,8 @@
+# Search engines may list every page, but not the photos in /media/ (athletes,
+# volunteers, board). This keeps them out of image search results; the photos
+# still show normally on the site. It is a request that legitimate search
+# engines follow, not access control.
+User-agent: *
+Disallow: /media/
+
+Sitemap: https://heroesunitedfc.org/sitemap.xml

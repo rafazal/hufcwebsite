@@ -1,27 +1,32 @@
 export const faqItems = [
   {
-    question: 'How can I sign up?',
+    question: "How can I sign up to volunteer?",
     answer:
-      'You can sign up by clicking the "Volunteer Sign-Up" button on our homepage. Registration is quick and easy!',
+      'Click the "Volunteer Sign-Up" button on our homepage to register for upcoming sessions through GivePulse. You can sign up for individual sessions based on your availability.',
   },
   {
-    question: 'Where are the sessions held?',
+    question: "Do I need any prior experience to volunteer?",
     answer:
-      'Our sessions take place at the outdoor My Possibilities Soccer Fields, located at 3601 Mapleshade Ln, Plano, TX 75075. Specific event details will be provided upon registration.',
+      "No prior soccer or volunteer experience is required! Anyone interested in supporting an inclusive community is welcome. Our team leaders will guide you throughout each session.",
   },
   {
-    question: 'Do volunteers need any prior soccer experience?',
+    question: "What do volunteers do during a session?",
     answer:
-      'No, volunteers do not need any prior soccer experience. Training will be provided to guide them through the process.',
+      "Volunteers assist with field setup, warm-ups, soccer drills, and scrimmages while encouraging players and creating a fun, supportive environment.",
   },
   {
-    question: 'Do players need any prior soccer experience?',
+    question: "Where are sessions held?",
     answer:
-      'No, players do not need any prior soccer experience. Our program is designed for beginners and experienced players alike!',
+      "Our sessions take place at the My Possibilities soccer fields at 3601 Mapleshade Ln, Plano, TX 75075. Visit our Events page for upcoming dates and times.",
   },
   {
-    question: 'Is there an age requirement for players?',
+    question: "Can I receive volunteer service hours?",
     answer:
-      'No, there is no age requirement. Players of all ages are welcome to participate.',
+      "Yes! Volunteer hours can be logged through GivePulse. Contact our team if you need additional documentation.",
   },
-]
+  {
+    question: "How else can I support Heroes United FC?",
+    answer:
+      "You can support our mission by donating through CharityStack on our Donate page, spreading the word, or following us on Instagram. You can also join our GroupMe to stay updated on upcoming events and volunteer opportunities.",
+  },
+];

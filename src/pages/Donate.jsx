@@ -1,19 +1,24 @@
-import BrandAccent from "../components/BrandAccent";
 import CharityStackForm from "../components/CharityStackForm";
 import {
   bodyTextClass,
   containerClass,
   eyebrowClass,
   headingClass,
-  sectionClass,
 } from "../lib/styles";
+import { usePageMeta } from "../lib/usePageMeta";
 
 function Donate() {
+  usePageMeta({
+    title: "Donate",
+    description:
+      "Support inclusive soccer in North Texas. Donations to Heroes United FC fund equipment, field time, and programs for neurodivergent athletes.",
+  });
   return (
-    <section className={`${sectionClass} bg-hufc-ice`}>
-      <div className={`${containerClass} flex flex-col items-center text-center`}>
-        <p className={`${eyebrowClass} text-hufc-blue`}>
-          <BrandAccent />
+    <section className="bg-hufc-ice pt-8 pb-16 lg:pt-12 lg:pb-24">
+      <div
+        className={`${containerClass} flex flex-col items-center text-center`}
+      >
+        <p className={`${eyebrowClass} text-hufc-blue-dark`}>
           Give Back
         </p>
         <h1
@@ -22,19 +27,19 @@ function Donate() {
           Support Heroes United FC
         </h1>
         <span className="mt-4 block h-1.5 w-16 bg-hufc-yellow" />
-        <p className={`mt-6 mb-0 max-w-xl ${bodyTextClass} text-hufc-muted`}>
-          Your donation helps us create a supportive, inclusive soccer community
-          where neurodivergent players can grow, make friends, and thrive on and
-          off the field.
+        <p className={`mt-5 mb-0 max-w-xl ${bodyTextClass} text-hufc-muted`}>
+          Every gift, big or small, helps Heroes United FC keep growing. Thank
+          you for supporting our players, families, and volunteers.
         </p>
-        <p className={`mt-4 mb-0 max-w-xl ${bodyTextClass} text-hufc-muted`}>
+
+        <div className="mt-4 w-full max-w-[24rem]">
+          <CharityStackForm />
+        </div>
+
+        <p className={`mt-8 mb-0 max-w-xl ${bodyTextClass} text-hufc-muted`}>
           Gifts go toward equipment, field time, and the programs that make
           inclusive soccer possible for our players and families.
         </p>
-
-        <div className="mt-10 w-full max-w-[24rem]">
-          <CharityStackForm />
-        </div>
       </div>
     </section>
   );

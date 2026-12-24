@@ -24,7 +24,7 @@ const initialFormData = {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const fieldClass =
-  'mt-1.5 w-full rounded-md border-2 border-hufc-blue/25 bg-white px-3 py-2.5 font-sans text-base text-hufc-text outline-none transition-colors duration-200 placeholder:text-hufc-muted/60 focus:border-hufc-yellow focus:ring-2 focus:ring-hufc-yellow/40'
+  'mt-1 w-full rounded-md border-2 border-hufc-blue/25 bg-white px-2.5 py-2 font-sans text-sm text-hufc-text lg:px-3 lg:py-2.5 lg:text-base outline-none transition-colors duration-200 placeholder:text-hufc-muted/60 focus:border-hufc-yellow focus:ring-2 focus:ring-hufc-yellow/40'
 
 const errorFieldClass = 'border-red-600 focus:border-red-600 focus:ring-red-200'
 
@@ -82,6 +82,10 @@ function ContactForm() {
   const handleSubmit = async (event) => {
     event.preventDefault()
 
+    // Honeypot: people never see this field, so it should be empty. Formspree
+    // discards any submission where `_gotcha` has a value.
+    const honeypot = event.currentTarget.elements.namedItem('_gotcha')?.value ?? ''
+
     const nextErrors = validate()
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors)
@@ -101,6 +105,7 @@ function ContactForm() {
       subject: formData.subject.trim(),
       message: formData.message.trim(),
       _replyto: formData.email.trim(),
+      _gotcha: honeypot,
       _subject: `HUFC: ${formData.inquiryType}${
         formData.subject.trim() ? ` — ${formData.subject.trim()}` : ''
       }`,
@@ -108,7 +113,7 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+    <form onSubmit={handleSubmit} noValidate className="space-y-4">
       {state.succeeded && (
         <div
           className="flex items-start gap-3 border-l-4 border-hufc-yellow bg-white px-4 py-3"
@@ -133,21 +138,24 @@ function ContactForm() {
         </p>
       )}
 
-      <div className="hidden" aria-hidden="true">
-        <label htmlFor="company">Company</label>
+      {/* Honeypot trap for bots: moved off-screen, skipped by keyboard and
+          screen readers, and named so browser autofill leaves it alone. */}
+      <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+        <label htmlFor="hufc-leave-blank">Leave this field empty</label>
         <input
-          id="company"
+          id="hufc-leave-blank"
           type="text"
           name="_gotcha"
           tabIndex={-1}
           autoComplete="off"
+          defaultValue=""
         />
       </div>
 
       <div>
         <label
           htmlFor="name"
-          className="font-display text-sm font-semibold tracking-wide text-hufc-blue uppercase"
+          className="font-display text-xs font-semibold tracking-wide text-hufc-blue-dark uppercase lg:text-sm"
         >
           Name
         </label>
@@ -164,7 +172,7 @@ function ContactForm() {
           className={`${fieldClass} ${errors.name ? errorFieldClass : ''}`}
         />
         {errors.name && (
-          <p id="name-error" className="mt-1.5 text-sm text-red-700">
+          <p id="name-error" className="mt-1.5 text-sm text-red-700 lg:text-base">
             {errors.name}
           </p>
         )}
@@ -173,7 +181,7 @@ function ContactForm() {
       <div>
         <label
           htmlFor="email"
-          className="font-display text-sm font-semibold tracking-wide text-hufc-blue uppercase"
+          className="font-display text-xs font-semibold tracking-wide text-hufc-blue-dark uppercase lg:text-sm"
         >
           Email
         </label>
@@ -190,7 +198,7 @@ function ContactForm() {
           className={`${fieldClass} ${errors.email ? errorFieldClass : ''}`}
         />
         {errors.email && (
-          <p id="email-error" className="mt-1.5 text-sm text-red-700">
+          <p id="email-error" className="mt-1.5 text-sm text-red-700 lg:text-base">
             {errors.email}
           </p>
         )}
@@ -199,7 +207,7 @@ function ContactForm() {
       <div>
         <label
           htmlFor="inquiryType"
-          className="font-display text-sm font-semibold tracking-wide text-hufc-blue uppercase"
+          className="font-display text-xs font-semibold tracking-wide text-hufc-blue-dark uppercase lg:text-sm"
         >
           Inquiry Type
         </label>
@@ -222,7 +230,7 @@ function ContactForm() {
           ))}
         </select>
         {errors.inquiryType && (
-          <p id="inquiryType-error" className="mt-1.5 text-sm text-red-700">
+          <p id="inquiryType-error" className="mt-1.5 text-sm text-red-700 lg:text-base">
             {errors.inquiryType}
           </p>
         )}
@@ -231,7 +239,7 @@ function ContactForm() {
       <div>
         <label
           htmlFor="subject"
-          className="font-display text-sm font-semibold tracking-wide text-hufc-blue uppercase"
+          className="font-display text-xs font-semibold tracking-wide text-hufc-blue-dark uppercase lg:text-sm"
         >
           Subject{' '}
           <span className="font-sans font-normal normal-case tracking-normal text-hufc-muted">
@@ -252,25 +260,25 @@ function ContactForm() {
       <div>
         <label
           htmlFor="message"
-          className="font-display text-sm font-semibold tracking-wide text-hufc-blue uppercase"
+          className="font-display text-xs font-semibold tracking-wide text-hufc-blue-dark uppercase lg:text-sm"
         >
           Message
         </label>
         <textarea
           id="message"
           name="message"
-          rows={7}
+          rows={5}
           placeholder="Tell us how we can help..."
           value={formData.message}
           onChange={handleChange}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'message-error' : undefined}
-          className={`${fieldClass} min-h-40 resize-y ${
+          className={`${fieldClass} min-h-28 resize-y ${
             errors.message ? errorFieldClass : ''
           }`}
         />
         {errors.message && (
-          <p id="message-error" className="mt-1.5 text-sm text-red-700">
+          <p id="message-error" className="mt-1.5 text-sm text-red-700 lg:text-base">
             {errors.message}
           </p>
         )}
@@ -279,7 +287,7 @@ function ContactForm() {
       <button
         type="submit"
         disabled={state.submitting}
-        className={`${primaryButtonClass} w-full disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto`}
+        className={`${primaryButtonClass} w-full lg:px-6 lg:text-base disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto`}
       >
         {state.submitting ? 'Sending...' : 'Send Message'}
       </button>

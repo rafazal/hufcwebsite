@@ -1,6 +1,11 @@
 import { Link } from "react-router-dom";
+import { donateLink, navLinks } from "../data/navLinks";
 import { socialLinks } from "../data/socialLinks";
 import { containerClass } from "../lib/styles";
+import SocialIcon from "./SocialIcon";
+
+const scrollToTop = () =>
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
 function Footer() {
   return (
@@ -20,51 +25,25 @@ function Footer() {
               Heroes United FC
             </p>
             <p className="m-0 font-sans text-xs font-normal text-white/70">
-              &copy; 2026 Heroes United FC. All rights reserved.
+              &copy; {new Date().getFullYear()} Heroes United FC. All rights reserved.
             </p>
           </div>
         </div>
 
         <nav
-          className="flex gap-6 font-sans text-sm font-semibold"
+          className="flex flex-wrap justify-center gap-x-6 gap-y-2 font-sans text-sm font-semibold"
           aria-label="Footer"
         >
-          <Link
-            to="/"
-            onClick={() =>
-              window.scrollTo({ top: 0, left: 0, behavior: "instant" })
-            }
-            className="text-white/80 no-underline hover:text-hufc-yellow"
-          >
-            Home
-          </Link>
-          <Link
-            to="/about"
-            onClick={() =>
-              window.scrollTo({ top: 0, left: 0, behavior: "instant" })
-            }
-            className="text-white/80 no-underline hover:text-hufc-yellow"
-          >
-            About Us
-          </Link>
-          <Link
-            to="/donate"
-            onClick={() =>
-              window.scrollTo({ top: 0, left: 0, behavior: "instant" })
-            }
-            className="text-white/80 no-underline hover:text-hufc-yellow"
-          >
-            Donate
-          </Link>
-          <Link
-            to="/contact"
-            onClick={() =>
-              window.scrollTo({ top: 0, left: 0, behavior: "instant" })
-            }
-            className="text-white/80 no-underline hover:text-hufc-yellow"
-          >
-            Contact
-          </Link>
+          {[...navLinks, donateLink].map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              onClick={scrollToTop}
+              className="text-white/80 no-underline hover:text-hufc-yellow"
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="flex items-center gap-4">
@@ -74,10 +53,11 @@ function Footer() {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={link.name}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors duration-200 hover:bg-hufc-yellow/20"
+              aria-label={link.ariaLabel ?? link.name}
+              title={link.title}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-200 hover:bg-hufc-yellow/20 hover:text-hufc-yellow"
             >
-              <img src={link.image} alt="" className="h-5 w-5 object-contain" />
+              <SocialIcon name={link.name} className="h-5 w-5" />
             </a>
           ))}
         </div>

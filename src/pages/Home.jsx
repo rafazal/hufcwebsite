@@ -1,6 +1,5 @@
 import FAQ from "../components/FAQ";
 import PartnerLogo from "../components/PartnerLogo";
-import BrandAccent from "../components/BrandAccent";
 import HeroGallery from "../components/HeroGallery";
 import { partners } from "../data/partners";
 import {
@@ -12,11 +11,14 @@ import {
   primaryButtonClass,
   sectionClass,
 } from "../lib/styles";
+import { usePageMeta } from "../lib/usePageMeta";
 
 const GIVEPULSE_URL =
   "https://www.givepulse.com/group/1433648-Heroes-United-FC";
 
 function Home() {
+  // No page title: the home tab shows just "Heroes United FC".
+  usePageMeta({});
   return (
     <>
       <section
@@ -28,7 +30,6 @@ function Home() {
         <div className={`relative z-10 ${containerClass} py-10 lg:py-14`}>
           <div className="max-w-3xl border-l-4 border-hufc-yellow pl-5 sm:pl-7">
             <p className={`${eyebrowClass} text-hufc-yellow`}>
-              <BrandAccent light />
               Community Soccer
             </p>
             <h1
@@ -67,8 +68,7 @@ function Home() {
           className={`${containerClass} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}
         >
           <div>
-            <p className={`${eyebrowClass} text-hufc-blue`}>
-              <img src="/images/soccerball.png" alt="" className="h-4 w-4" />
+            <p className={`${eyebrowClass} text-hufc-blue-dark`}>
               The Club
             </p>
             <h2
@@ -81,17 +81,17 @@ function Home() {
               className={`mt-6 max-w-xl list-disc space-y-4 pl-6 ${bodyTextClass} text-hufc-muted marker:text-hufc-yellow`}
             >
               <li>
-                Heroes United FC is a community-based soccer organization
-                dedicated to creating inclusive opportunities for children of
-                all abilities to learn, grow, and thrive through the power of
-                sports. We believe in teamwork, friendship, and fun—and our goal
-                is to foster an environment where every child feels supported,
-                included, and empowered both on and off the field.
+                Heroes United FC is a registered non-profit community soccer
+                organization dedicated to creating inclusive opportunities for
+                children of all abilities to learn, grow, and thrive through the
+                power of sports. We believe in teamwork, friendship, and fun.
+                Our goal is to foster an environment where every child feels
+                supported, included, and empowered both on and off the field.
               </li>
               <li>
-                We proudly partner with Small Goal Soccer, My Possibilities, and
-                the Down Syndrome Guild to ensure our programs are accessible,
-                inclusive, and impactful. Through collaborations like these,
+                Together with partners like My Possibilities and the FC Dallas
+                Foundation, we work to make our programs accessible, inclusive,
+                and impactful. Through collaborations like these,
                 we’re able to provide meaningful soccer experiences that build
                 confidence, encourage connection, and celebrate every child’s
                 unique abilities.
@@ -105,12 +105,8 @@ function Home() {
             </ul>
           </div>
           <div className="relative lg:-mr-8">
-            <div
-              className="absolute -top-4 -right-4 hidden h-24 w-24 rounded-full border-4 border-hufc-yellow lg:block"
-              aria-hidden="true"
-            />
             <img
-              src="/images/hufcwaw.png"
+              src="/media/hufcwaw.png"
               alt="Heroes United FC community at a North Texas Unified Soccer League event"
               className="relative h-72 w-full object-cover sm:h-96 lg:h-[28rem]"
             />
@@ -124,8 +120,7 @@ function Home() {
           className={`${containerClass} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}
         >
           <div>
-            <p className={`${eyebrowClass} text-hufc-blue`}>
-              <img src="/images/heart.png" alt="" className="h-4 w-4" />
+            <p className={`${eyebrowClass} text-hufc-blue-dark`}>
               Why We Play
             </p>
             <h2
@@ -159,13 +154,9 @@ function Home() {
             </ul>
           </div>
           <div className="relative lg:order-first lg:-ml-8">
-            <div
-              className="absolute -bottom-4 -left-4 hidden h-20 w-20 border-4 border-hufc-blue lg:block"
-              aria-hidden="true"
-            />
             <img
-              src="/images/hufc-drill.jpg"
-              alt="Heroes United FC players during a practice drill"
+              src="/media/gallery/Spring26/6_8_Practice/img_0311.jpg"
+              alt="Heroes United FC players chase the ball toward the goal during a practice scrimmage"
               className="relative h-72 w-full object-cover sm:h-96 lg:h-[28rem]"
             />
             <div className="absolute right-0 bottom-0 h-2 w-1/2 bg-hufc-yellow" />
@@ -177,8 +168,7 @@ function Home() {
 
       <section id="our-partners" className={`${sectionClass} bg-white`}>
         <div className={containerClass}>
-          <p className={`${eyebrowClass} text-hufc-blue`}>
-            <BrandAccent />
+          <p className={`${eyebrowClass} text-hufc-blue-dark`}>
             On Our Team
           </p>
           <h2
@@ -193,7 +183,7 @@ function Home() {
             Proudly working alongside organizations that share our commitment to
             inclusive communities.
           </p>
-          <div className="grid grid-cols-2 border-y-2 border-hufc-blue sm:grid-cols-4">
+          <div className="grid grid-cols-2 border-y-2 border-hufc-blue lg:grid-cols-4">
             {partners.map((partner) => (
               <PartnerLogo key={partner.name} {...partner} />
             ))}

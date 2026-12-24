@@ -1,0 +1,24 @@
+#!/bin/sh
+# Blocks a commit if the staged changes contain something that looks like a
+# secret (API key, token, private key, password...). Runs automatically on
+# every `git commit` once hooks are enabled:
+#
+#   git config core.hooksPath .githooks
+#
+# Requires gitleaks: `brew install gitleaks`.
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks is not installed, so the secret scan was skipped." >&2
+  echo "Install it with: brew install gitleaks" >&2
+  exit 1
+fi
+
+# --pre-commit --staged: scan only what is about to be committed.
+# --redact: never print the secret itself in the terminal output.
+if ! gitleaks git --pre-commit --staged --redact --no-banner --verbose; then
+  echo "" >&2
+  echo "Commit blocked: gitleaks found what looks like a secret (details above)." >&2
+  echo "Remove it from the file, unstage it, and commit again." >&2
+  echo "If a real key was exposed, revoke it at the provider as well." >&2
+  exit 1
+fi
